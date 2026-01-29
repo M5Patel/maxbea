@@ -1,0 +1,195 @@
+/* ===============================
+   WISHLIST PAGE (PREMIUM GLASS)
+================================ */
+
+.wishlist-page {
+  padding: 3rem 1.5rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f1f5ff, #eef2ff, #f8fafc);
+}
+
+.wishlist-page h1 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #6c63ff, #ff6584);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===============================
+   GRID
+================================ */
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ===============================
+   CARD
+================================ */
+
+.wishlist-card {
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 1.8rem 1.5rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass shine */
+.wishlist-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: translateX(-120%);
+  transition: 0.8s;
+}
+
+.wishlist-card:hover::before {
+  transform: translateX(120%);
+}
+
+.wishlist-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow:
+    0 30px 70px rgba(108, 99, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ===============================
+   IMAGE
+================================ */
+
+.wishlist-card img {
+  width: 100%;
+  max-width: 140px;
+  margin: auto;
+  object-fit: contain;
+  cursor: pointer;
+  transition: 0.4s ease;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.25));
+}
+
+.wishlist-card:hover img {
+  transform: scale(1.15) rotate(-3deg);
+  filter: drop-shadow(0 20px 40px rgba(108, 99, 255, 0.5));
+}
+
+/* ===============================
+   TEXT
+================================ */
+
+.wishlist-card h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.wishlist-card p {
+  font-size: 1.1rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #6c63ff, #ff6584);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===============================
+   BUTTON
+================================ */
+
+.wishlist-card button {
+  margin-top: 1rem;
+  background: linear-gradient(135deg, #ff3c78, #ff6584);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(255, 60, 120, 0.45);
+}
+
+.wishlist-card button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 40px rgba(255, 60, 120, 0.7);
+}
+
+/* ===============================
+   EMPTY STATE (OPTIONAL)
+================================ */
+
+.wishlist-empty {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #64748b;
+  padding: 6rem 1rem;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .wishlist-page {
+    padding: 2rem 1rem;
+  }
+
+  .wishlist-card {
+    padding: 1.4rem;
+  }
+
+  .wishlist-card img {
+    max-width: 110px;
+  }
+
+  .wishlist-card h4 {
+    font-size: 1rem;
+  }
+
+  .wishlist-card p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .wishlist-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .wishlist-card {
+    padding: 1.2rem;
+    border-radius: 16px;
+  }
+
+  .wishlist-card img {
+    max-width: 90px;
+  }
+
+  .wishlist-card button {
+    width: 100%;
+    padding: 0.6rem;
+  }
+}
